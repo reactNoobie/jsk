@@ -146,8 +146,6 @@
         <div class="space-y-1 min-w-0">
           <div class="inline-flex flex-wrap items-center gap-x-2 text-[11px] uppercase tracking-[0.16em] text-[#f5d87a] font-semibold">
             <span>Advancing in Wisdom and Virtue</span>
-            <span class="text-white/40">•</span>
-            <span>প্রজ্ঞা ও পুণ্যের সাথে হও আগুয়ান</span>
           </div>
           <h2 class="font-heritage text-2xl sm:text-3xl font-bold text-white drop-shadow">
             Josephites Soccer Knights Fund
@@ -162,8 +160,8 @@
       <div class="flex items-center gap-2.5 shrink-0">
         <div class="bg-black/65 backdrop-blur-sm border border-[#e5b842]/45 rounded-xl px-4 py-2.5 text-right">
           <div class="text-[10px] uppercase tracking-wider text-[#f5d87a] font-semibold">Total Pledged</div>
-          <div id="heroPledged" class="text-lg sm:text-xl font-bold text-white tabular-nums">BDT 547,400</div>
-          <div id="heroDonorCount" class="text-[11px] text-white/80 tabular-nums">32 Donors · 0.0% Collected</div>
+          <div id="heroPledged" class="text-lg sm:text-xl font-bold text-white tabular-nums">BDT 562,400</div>
+          <div id="heroDonorCount" class="text-[11px] text-white/80 tabular-nums">33 Donors · 0.0% Collected</div>
         </div>
       </div>
     </section>
@@ -180,6 +178,11 @@
           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[#1d1113] text-[#d6c5c7] hover:text-white border border-[#e5b842]/20 hover:border-[#e5b842]/45 transition cursor-pointer whitespace-nowrap">
           <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#e5b842]"></i>
           <span>Summary &amp; Charts</span>
+        </button>
+        <button id="navTabUpdate" type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[#1d1113] text-[#d6c5c7] hover:text-white border border-[#e5b842]/20 hover:border-[#e5b842]/45 transition cursor-pointer whitespace-nowrap">
+          <i data-lucide="clipboard-paste" class="w-4 h-4 text-[#e5b842]"></i>
+          <span>Update from Chat</span>
         </button>
         <button id="navTabSettings" type="button"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[#1d1113] text-[#d6c5c7] hover:text-white border border-[#e5b842]/20 hover:border-[#e5b842]/45 transition cursor-pointer whitespace-nowrap">
@@ -368,7 +371,108 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 3: SETTINGS, LIVE SYNC & GUIDE                        -->
+    <!-- TAB 3: UPDATE FROM GROUP CHAT (SECURE ADMIN SYNC)         -->
+    <!-- ========================================================= -->
+    <section id="panelUpdate" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <!-- Left: Paste Box -->
+        <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4 lg:col-span-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-[#c81e2b]/25 border border-[#e5b842]/35 flex items-center justify-center">
+              <i data-lucide="clipboard-paste" class="w-5 h-5 text-[#f5d87a]"></i>
+            </span>
+            <div>
+              <h3 class="font-heritage text-lg font-bold text-white">Paste Group Chat List</h3>
+              <p class="text-xs text-[#d6c5c7]">Safe merge — never erases payments or contacts</p>
+            </div>
+          </div>
+
+          <textarea id="chatPasteInput" rows="12"
+            placeholder="Paste the full or partial list from WhatsApp/Messenger here, e.g.&#10;&#10;🔴 JSK FUND PLEDGES (BDT)&#10;1. Jitu (Batch 2002): 100,000&#10;2. Sami (Batch 2002): 20,000&#10;33. New Donor (Batch 2011): 15,000"
+            class="w-full p-3.5 rounded-xl text-xs leading-relaxed font-mono bg-[#120a0b] border border-[#e5b842]/25 text-white placeholder:text-[#d6c5c7]/40 focus:outline-none focus:border-[#e5b842] resize-y"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="clearPasteBtn" type="button"
+              class="px-3 py-2 rounded-xl text-xs font-medium bg-[#120a0b] hover:bg-[#2a1216] text-[#d6c5c7] border border-[#e5b842]/25 transition cursor-pointer">
+              Clear
+            </button>
+            <button id="parseChatBtn" type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#e5b842] hover:bg-[#f5d87a] text-[#140709] transition cursor-pointer">
+              <i data-lucide="scan-search" class="w-4 h-4"></i>
+              <span>Parse &amp; Preview Changes</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Diff Preview & Secure Push -->
+        <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4 lg:col-span-3 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-heritage text-lg font-bold text-white">Change Preview</h3>
+              <p class="text-xs text-[#d6c5c7]">Review detected additions and pledge updates before pushing to Google Sheets</p>
+            </div>
+            <div id="diffCounts" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-200 border border-emerald-400/30">0 New</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-200 border border-sky-400/30">0 Updated</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/10 text-[#d6c5c7] border border-white/15">0 Unchanged</span>
+            </div>
+          </div>
+
+          <div id="unparsedWarning" class="hidden rounded-xl p-3 text-xs bg-amber-500/15 border border-amber-400/40 text-amber-100 space-y-1">
+            <div class="font-semibold text-amber-200">Some lines could not be parsed (skipped):</div>
+            <ul id="unparsedList" class="list-disc list-inside text-[11px] text-amber-100/90 space-y-0.5"></ul>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-[#e5b842]/25 flex-1 min-h-[200px] max-h-[340px] bg-[#140b0d]">
+            <table class="w-full text-left border-collapse min-w-[460px]">
+              <thead class="bg-[#8f141e]/80 text-[11px] uppercase tracking-wider text-[#f5d87a] sticky top-0">
+                <tr>
+                  <th class="py-2.5 px-3 w-10 text-center">Apply</th>
+                  <th class="py-2.5 px-3">Action</th>
+                  <th class="py-2.5 px-3">Name</th>
+                  <th class="py-2.5 px-3">Batch</th>
+                  <th class="py-2.5 px-3 text-right">Pledge Change (BDT)</th>
+                </tr>
+              </thead>
+              <tbody id="diffPreviewBody" class="divide-y divide-[#e5b842]/12 text-xs">
+                <tr>
+                  <td colspan="5" class="py-12 text-center text-[#d6c5c7]">Paste a list on the left and click <strong class="text-[#f5d87a]">Parse &amp; Preview Changes</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Secure Push Controls -->
+          <div class="bg-[#120a0b] rounded-xl p-4 border border-[#e5b842]/25 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+              <div class="flex-1">
+                <label for="adminPasscodeInput" class="block text-xs font-semibold text-[#f5d87a] mb-1">Admin Passcode (never saved in browser)</label>
+                <input id="adminPasscodeInput" type="password" autocomplete="off" placeholder="Enter your Apps Script admin passcode"
+                  class="w-full px-3 py-2 rounded-xl text-xs bg-[#1c1012] border border-[#e5b842]/25 text-white placeholder:text-[#d6c5c7]/45 focus:outline-none focus:border-[#e5b842]" />
+              </div>
+              <button id="pushToSheetBtn" type="button" disabled
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#c81e2b] hover:bg-[#e02424] disabled:opacity-45 disabled:cursor-not-allowed text-white border border-[#e5b842]/40 transition cursor-pointer whitespace-nowrap">
+                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                <span>Push Updates to Sheet</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#d6c5c7]">
+              <span id="pushEndpointHint">Configure your Apps Script Web App URL in <button id="goSettingsHintBtn" type="button" class="text-[#f5d87a] underline cursor-pointer">Settings &amp; Guide</button> to push directly.</span>
+              <button id="downloadMergedCsvBtn" type="button"
+                class="inline-flex items-center gap-1 text-[#f5d87a] hover:underline cursor-pointer">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Download merged CSV instead</span>
+              </button>
+            </div>
+            <div id="pushResultBox" class="hidden rounded-lg px-3 py-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: SETTINGS, LIVE SYNC & GUIDE                        -->
     <!-- ========================================================= -->
     <section id="panelSettings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
       <!-- Live Sync Configuration Card -->
@@ -412,6 +516,11 @@
           <div>
             <label for="csvUrlInput" class="block text-xs font-semibold text-[#f5d87a] mb-1">Optional Published CSV URL (overrides Sheet ID)</label>
             <input id="csvUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+              class="w-full px-3 py-2.5 rounded-xl text-xs bg-[#120a0b] border border-[#e5b842]/25 text-white placeholder:text-[#d6c5c7]/45 focus:outline-none focus:border-[#e5b842]" />
+          </div>
+          <div>
+            <label for="appsScriptUrlInput" class="block text-xs font-semibold text-[#f5d87a] mb-1">Apps Script Web App URL (for secure updates from chat)</label>
+            <input id="appsScriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
               class="w-full px-3 py-2.5 rounded-xl text-xs bg-[#120a0b] border border-[#e5b842]/25 text-white placeholder:text-[#d6c5c7]/45 focus:outline-none focus:border-[#e5b842]" />
           </div>
         </div>
@@ -512,7 +621,7 @@
       { sl: 8, name: "Arik", batch: "2012", pledged: 10500, paid: 0, balance: 10500, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
       { sl: 9, name: "Prithu", batch: "2012", pledged: 8700, paid: 0, balance: 8700, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
       { sl: 10, name: "Rakin", batch: "2012", pledged: 8700, paid: 0, balance: 8700, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
-      { sl: 11, name: "Sanjid", batch: "2008", pledged: 5000, paid: 0, balance: 5000, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
+      { sl: 11, name: "Sanjid", batch: "2008", pledged: 10000, paid: 0, balance: 10000, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
       { sl: 12, name: "Soumik", batch: "2010", pledged: 10000, paid: 0, balance: 10000, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
       { sl: 13, name: "Shahed", batch: "2004", pledged: 10000, paid: 0, balance: 10000, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
       { sl: 14, name: "Sadee", batch: "2006", pledged: 15000, paid: 0, balance: 15000, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
@@ -533,7 +642,8 @@
       { sl: 29, name: "Tanzir", batch: "2002", pledged: 10000, paid: 0, balance: 10000, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
       { sl: 30, name: "Shareq", batch: "2002", pledged: 20000, paid: 0, balance: 20000, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
       { sl: 31, name: "Sabbir", batch: "2003", pledged: 10000, paid: 0, balance: 10000, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
-      { sl: 32, name: "Apurbo", batch: "2010", pledged: 10000, paid: 0, balance: 10000, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" }
+      { sl: 32, name: "Apurbo", batch: "2010", pledged: 10000, paid: 0, balance: 10000, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" },
+      { sl: 33, name: "Nagib", batch: "2003", pledged: 10000, paid: 0, balance: 10000, status: "Pending", date: "", method: "", ref: "", phone: "", email: "", address: "", comments: "" }
     ];
 
     const state = {
@@ -559,11 +669,12 @@
           const parsed = JSON.parse(raw);
           return {
             sheetId: typeof parsed.sheetId === "string" && parsed.sheetId.trim() ? parsed.sheetId.trim() : DEFAULT_SHEET_ID,
-            csvUrl: typeof parsed.csvUrl === "string" ? parsed.csvUrl.trim() : ""
+            csvUrl: typeof parsed.csvUrl === "string" ? parsed.csvUrl.trim() : "",
+            appsScriptUrl: typeof parsed.appsScriptUrl === "string" ? parsed.appsScriptUrl.trim() : ""
           };
         }
       } catch (e) { /* ignore storage errors */ }
-      return { sheetId: DEFAULT_SHEET_ID, csvUrl: "" };
+      return { sheetId: DEFAULT_SHEET_ID, csvUrl: "", appsScriptUrl: "" };
     }
 
     function saveConfig(cfg) {
@@ -574,6 +685,19 @@
       const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(cfg.sheetId)}/edit`;
       document.getElementById("openSheetLink").href = url;
       document.getElementById("setupSheetLink").href = url;
+      updatePushEndpointHint();
+    }
+
+    function updatePushEndpointHint() {
+      const hint = document.getElementById("pushEndpointHint");
+      if (!hint) return;
+      if (state.config.appsScriptUrl) {
+        hint.innerHTML = `<span class="text-emerald-300 font-medium">Secure write endpoint configured.</span> Ready to push verified updates.`;
+      } else {
+        hint.innerHTML = `Configure your Apps Script Web App URL in <button id="goSettingsHintBtn" type="button" class="text-[#f5d87a] underline cursor-pointer">Settings &amp; Guide</button> to push directly.`;
+        const btn = document.getElementById("goSettingsHintBtn");
+        if (btn) btn.addEventListener("click", () => setActiveNavTab("settings"));
+      }
     }
 
     function formatBDT(n) {
@@ -672,7 +796,12 @@
       for (const r of dataRows) {
         const slRaw = String(r[iSl] ?? "").trim();
         const nameRaw = String(r[iName] ?? "").trim();
-        if (!nameRaw || slRaw.toLowerCase() === "total" || nameRaw.toLowerCase() === "total") continue;
+        const batchRaw = String(r[iBatch] ?? "").trim();
+        const isTotalLabel = (v) => /^(grand\s*)?total$/i.test(v);
+        if (!nameRaw || isTotalLabel(slRaw) || isTotalLabel(nameRaw)) continue;
+        // Guard against gviz dropping text "Total" from numeric SL column and leaving COUNTA number (e.g. "33") in Name
+        if (!batchRaw && /^\d+$/.test(nameRaw)) continue;
+        if (!slRaw && !batchRaw) continue;
 
         const pledged = parseNumber(r[iPledged]);
         const paid = parseNumber(r[iPaid]);
@@ -1137,10 +1266,257 @@
       showToast("CSV exported.");
     }
 
+    let pendingDiffItems = [];
+
+    function normalizeKey(name, batch) {
+      return `${String(name || "").trim().toLowerCase().replace(/\s+/g, " ")}|${String(batch || "").trim().toLowerCase()}`;
+    }
+
+    function parseGroupChatList(rawText) {
+      const lines = String(rawText || "").split(/\r?\n/);
+      const parsed = [];
+      const skipped = [];
+
+      // Matches e.g. "1. Jitu (Batch 2002): 100,000" or "Jitu (2002) - BDT 100000"
+      const reFull = /^\s*(?:\d+[\.\)]\s*)?(.+?)\s*\(\s*(?:batch\s*)?'?(\d{2,4})\s*\)\s*[:\-–—]\s*(?:bdt|tk|৳)?\s*([\d,]+(?:\.\d+)?)\s*(?:bdt|tk|৳)?\s*$/i;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        if (/pledge|fund|total|list|updated|jsk|bdt\)$/i.test(line) && !/\(\s*(?:batch\s*)?\d{2,4}\s*\)/i.test(line)) {
+          continue;
+        }
+        const m = line.match(reFull);
+        if (!m) {
+          skipped.push(line);
+          continue;
+        }
+        const name = m[1].trim().replace(/\s+/g, " ");
+        let batch = m[2].trim();
+        if (batch.length === 2) {
+          const yr = Number(batch);
+          batch = yr >= 50 ? `19${batch}` : `20${batch}`;
+        }
+        const pledged = parseNumber(m[3]);
+        if (!name || pledged <= 0) {
+          skipped.push(line);
+          continue;
+        }
+        parsed.push({ name, batch, pledged });
+      }
+      return { parsed, skipped };
+    }
+
+    function renderDiffPreview() {
+      const raw = document.getElementById("chatPasteInput").value;
+      const { parsed, skipped } = parseGroupChatList(raw);
+
+      const warnBox = document.getElementById("unparsedWarning");
+      const warnList = document.getElementById("unparsedList");
+      if (skipped.length > 0) {
+        warnBox.classList.remove("hidden");
+        warnList.innerHTML = skipped.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+      } else {
+        warnBox.classList.add("hidden");
+        warnList.innerHTML = "";
+      }
+
+      const existingMap = new Map();
+      for (const d of state.donors) {
+        existingMap.set(normalizeKey(d.name, d.batch), d);
+      }
+
+      // Deduplicate parsed lines (last occurrence wins if pasted twice)
+      const uniqueParsed = new Map();
+      for (const item of parsed) {
+        uniqueParsed.set(normalizeKey(item.name, item.batch), item);
+      }
+
+      const items = [];
+      for (const [key, item] of uniqueParsed.entries()) {
+        const existing = existingMap.get(key);
+        if (!existing) {
+          items.push({ type: "new", name: item.name, batch: item.batch, oldPledged: null, newPledged: item.pledged, checked: true });
+        } else if (existing.pledged !== item.pledged) {
+          items.push({ type: "updated", sl: existing.sl, name: existing.name, batch: existing.batch, oldPledged: existing.pledged, newPledged: item.pledged, checked: true });
+        } else {
+          items.push({ type: "unchanged", sl: existing.sl, name: existing.name, batch: existing.batch, oldPledged: existing.pledged, newPledged: item.pledged, checked: false });
+        }
+      }
+
+      pendingDiffItems = items;
+      const newCount = items.filter((i) => i.type === "new").length;
+      const updCount = items.filter((i) => i.type === "updated").length;
+      const unchCount = items.filter((i) => i.type === "unchanged").length;
+
+      document.getElementById("diffCounts").innerHTML = `
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-200 border border-emerald-400/30">${newCount} New</span>
+        <span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-200 border border-sky-400/30">${updCount} Updated</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/10 text-[#d6c5c7] border border-white/15">${unchCount} Unchanged</span>
+      `;
+
+      const tbody = document.getElementById("diffPreviewBody");
+      const actionItems = items.filter((i) => i.type !== "unchanged");
+
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-[#d6c5c7]">No donor lines recognized yet. Format example: <code class="text-[#f5d87a]">1. Jitu (Batch 2002): 100,000</code></td></tr>`;
+        document.getElementById("pushToSheetBtn").disabled = true;
+        return;
+      }
+
+      tbody.innerHTML = items.map((item, idx) => {
+        if (item.type === "new") {
+          return `
+            <tr class="bg-emerald-500/5">
+              <td class="py-2.5 px-3 text-center"><input type="checkbox" data-diff-idx="${idx}" checked class="accent-emerald-500 w-3.5 h-3.5 cursor-pointer" /></td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35">NEW</span></td>
+              <td class="py-2.5 px-3 font-semibold text-white">${escapeHtml(item.name)}</td>
+              <td class="py-2.5 px-3 text-[#e6d6d8] tabular-nums">${escapeHtml(item.batch)}</td>
+              <td class="py-2.5 px-3 text-right font-semibold text-emerald-200 tabular-nums">+ BDT ${formatBDT(item.newPledged)}</td>
+            </tr>`;
+        }
+        if (item.type === "updated") {
+          return `
+            <tr class="bg-sky-500/5">
+              <td class="py-2.5 px-3 text-center"><input type="checkbox" data-diff-idx="${idx}" checked class="accent-sky-400 w-3.5 h-3.5 cursor-pointer" /></td>
+              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/35">UPDATE</span></td>
+              <td class="py-2.5 px-3 font-semibold text-white">${escapeHtml(item.name)}</td>
+              <td class="py-2.5 px-3 text-[#e6d6d8] tabular-nums">${escapeHtml(item.batch)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums"><span class="line-through text-[#d6c5c7]/60">${formatBDT(item.oldPledged)}</span> → <span class="font-semibold text-sky-200">${formatBDT(item.newPledged)}</span></td>
+            </tr>`;
+        }
+        return `
+          <tr class="opacity-60">
+            <td class="py-2.5 px-3 text-center">—</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/10 text-[#d6c5c7]">SAME</span></td>
+            <td class="py-2.5 px-3 text-white">${escapeHtml(item.name)}</td>
+            <td class="py-2.5 px-3 text-[#d6c5c7] tabular-nums">${escapeHtml(item.batch)}</td>
+            <td class="py-2.5 px-3 text-right text-[#d6c5c7] tabular-nums">${formatBDT(item.newPledged)}</td>
+          </tr>`;
+      }).join("");
+
+      document.getElementById("pushToSheetBtn").disabled = actionItems.length === 0;
+    }
+
+    function showPushResult(ok, msg) {
+      const box = document.getElementById("pushResultBox");
+      box.classList.remove("hidden");
+      box.className = ok
+        ? "rounded-lg px-3 py-2 text-xs bg-emerald-500/15 border border-emerald-400/40 text-emerald-200"
+        : "rounded-lg px-3 py-2 text-xs bg-red-500/15 border border-red-400/40 text-red-200";
+      box.textContent = msg;
+    }
+
+    async function pushUpdatesToSheet() {
+      const url = (state.config.appsScriptUrl || "").trim();
+      const passcode = document.getElementById("adminPasscodeInput").value.trim();
+
+      if (!url) {
+        showPushResult(false, "Please add your Google Apps Script Web App URL in Settings & Guide first.");
+        return;
+      }
+      if (!passcode) {
+        showPushResult(false, "Please enter your admin passcode before pushing updates.");
+        return;
+      }
+
+      const selected = pendingDiffItems
+        .filter((i) => (i.type === "new" || i.type === "updated") && i.checked)
+        .map((i) => ({ name: i.name, batch: i.batch, pledged: i.newPledged }));
+
+      if (selected.length === 0) {
+        showPushResult(false, "No new or updated donor rows are checked.");
+        return;
+      }
+
+      const btn = document.getElementById("pushToSheetBtn");
+      btn.disabled = true;
+      btn.querySelector("span").textContent = "Updating Sheet...";
+
+      try {
+        // Use text/plain to avoid CORS preflight OPTIONS failure on Apps Script Web Apps
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ passcode, updates: selected })
+        });
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          throw new Error("Unexpected response from Apps Script. Make sure deployment access is set to 'Anyone'.");
+        }
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Update rejected by Apps Script.");
+        }
+
+        showPushResult(true, `Success! Added ${data.added} new donor(s) and updated ${data.updated} pledge(s). Refreshing live data...`);
+        document.getElementById("adminPasscodeInput").value = "";
+        showToast("Google Sheet updated successfully!");
+        await fetchFromSheet(false);
+        renderDiffPreview();
+      } catch (err) {
+        showPushResult(false, err.message || "Failed to push updates. Check your Apps Script URL and passcode.");
+      } finally {
+        btn.disabled = false;
+        btn.querySelector("span").textContent = "Push Updates to Sheet";
+      }
+    }
+
+    function exportMergedCSV() {
+      const merged = state.donors.map((d) => ({ ...d }));
+      const map = new Map(merged.map((d) => [normalizeKey(d.name, d.batch), d]));
+      let maxSl = merged.reduce((m, d) => Math.max(m, Number(d.sl) || 0), 0);
+
+      for (const item of pendingDiffItems) {
+        if (!item.checked || item.type === "unchanged") continue;
+        const key = normalizeKey(item.name, item.batch);
+        const existing = map.get(key);
+        if (existing) {
+          existing.pledged = item.newPledged;
+          existing.balance = Math.max(0, existing.pledged - existing.paid);
+        } else {
+          maxSl += 1;
+          const row = {
+            sl: maxSl,
+            name: item.name,
+            batch: item.batch,
+            pledged: item.newPledged,
+            paid: 0,
+            balance: item.newPledged,
+            status: "Pending",
+            date: "", method: "", ref: "", phone: "", email: "", address: "", comments: ""
+          };
+          merged.push(row);
+          map.set(key, row);
+        }
+      }
+
+      const headers = ["SL", "Name", "Batch", "Pledged Amount (BDT)", "Amount Paid (BDT)", "Balance Due (BDT)", "Payment Status", "Payment Date", "Payment Method", "Transaction Ref / Receipt #", "Contact (Phone)", "Email", "Address", "Comments / Notes"];
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const csv = [
+        headers.map(esc).join(","),
+        ...merged.map((d) => [d.sl, d.name, d.batch, d.pledged, d.paid, d.balance, d.status, d.date, d.method, d.ref, d.phone, d.email, d.address, d.comments].map(esc).join(","))
+      ].join("\n");
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "jsk-fund-donors-merged.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Merged CSV downloaded.");
+    }
+
     function setActiveNavTab(tab) {
       state.activeNavTab = tab;
       document.getElementById("panelDonors").classList.toggle("hidden", tab !== "donors");
       document.getElementById("panelSummary").classList.toggle("hidden", tab !== "summary");
+      document.getElementById("panelUpdate").classList.toggle("hidden", tab !== "update");
       document.getElementById("panelSettings").classList.toggle("hidden", tab !== "settings");
 
       const activeClass = "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[#c81e2b] text-white border border-[#e5b842]/50 shadow-md transition cursor-pointer whitespace-nowrap";
@@ -1148,11 +1524,14 @@
 
       document.getElementById("navTabDonors").className = tab === "donors" ? activeClass : idleClass;
       document.getElementById("navTabSummary").className = tab === "summary" ? activeClass : idleClass;
+      document.getElementById("navTabUpdate").className = tab === "update" ? activeClass : idleClass;
       document.getElementById("navTabSettings").className = tab === "settings" ? activeClass : idleClass;
 
       if (tab === "summary") {
-        // Re-render charts once visible so Chart.js measures the container accurately
         setTimeout(() => renderCharts(), 30);
+      }
+      if (tab === "update") {
+        updatePushEndpointHint();
       }
     }
 
@@ -1180,6 +1559,8 @@
       document.getElementById("setupSheetLink").href = sheetUrl;
       document.getElementById("sheetIdInput").value = state.config.sheetId;
       document.getElementById("csvUrlInput").value = state.config.csvUrl;
+      document.getElementById("appsScriptUrlInput").value = state.config.appsScriptUrl || "";
+      updatePushEndpointHint();
 
       populateBatchFilter();
       renderAll();
@@ -1187,7 +1568,26 @@
       // Nav tabs
       document.getElementById("navTabDonors").addEventListener("click", () => setActiveNavTab("donors"));
       document.getElementById("navTabSummary").addEventListener("click", () => setActiveNavTab("summary"));
+      document.getElementById("navTabUpdate").addEventListener("click", () => setActiveNavTab("update"));
       document.getElementById("navTabSettings").addEventListener("click", () => setActiveNavTab("settings"));
+
+      // Update from Chat controls
+      document.getElementById("parseChatBtn").addEventListener("click", renderDiffPreview);
+      document.getElementById("clearPasteBtn").addEventListener("click", () => {
+        document.getElementById("chatPasteInput").value = "";
+        document.getElementById("pushResultBox").classList.add("hidden");
+        renderDiffPreview();
+      });
+      document.getElementById("pushToSheetBtn").addEventListener("click", pushUpdatesToSheet);
+      document.getElementById("downloadMergedCsvBtn").addEventListener("click", exportMergedCSV);
+      document.getElementById("diffPreviewBody").addEventListener("change", (e) => {
+        const cb = e.target.closest("input[data-diff-idx]");
+        if (!cb) return;
+        const idx = Number(cb.getAttribute("data-diff-idx"));
+        if (pendingDiffItems[idx]) pendingDiffItems[idx].checked = cb.checked;
+        const anyChecked = pendingDiffItems.some((i) => (i.type === "new" || i.type === "updated") && i.checked);
+        document.getElementById("pushToSheetBtn").disabled = !anyChecked;
+      });
 
       // Sync & exports
       document.getElementById("refreshBtn").addEventListener("click", () => fetchFromSheet(true));
@@ -1244,14 +1644,16 @@
       document.getElementById("saveConfigBtn").addEventListener("click", () => {
         const sheetId = document.getElementById("sheetIdInput").value.trim() || DEFAULT_SHEET_ID;
         const csvUrl = document.getElementById("csvUrlInput").value.trim();
-        saveConfig({ sheetId, csvUrl });
+        const appsScriptUrl = document.getElementById("appsScriptUrlInput").value.trim();
+        saveConfig({ sheetId, csvUrl, appsScriptUrl });
         fetchFromSheet(true);
       });
 
       document.getElementById("resetConfigBtn").addEventListener("click", () => {
-        saveConfig({ sheetId: DEFAULT_SHEET_ID, csvUrl: "" });
+        saveConfig({ sheetId: DEFAULT_SHEET_ID, csvUrl: "", appsScriptUrl: "" });
         document.getElementById("sheetIdInput").value = DEFAULT_SHEET_ID;
         document.getElementById("csvUrlInput").value = "";
+        document.getElementById("appsScriptUrlInput").value = "";
         showToast("Reset to default JSK Fund Sheet.");
       });
 
